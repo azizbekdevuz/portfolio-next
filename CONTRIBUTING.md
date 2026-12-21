@@ -12,7 +12,7 @@ This repository is the personal engineering portfolio of Azizbek Arzikulov. Cont
 
 ## Development and checks
 
-Use Node.js 20.x and install the dependencies from the lockfile.
+Use Node.js 24.x LTS and install the dependencies from the lockfile.
 
 ```bash
 npm ci

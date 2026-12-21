@@ -16,7 +16,7 @@ Personal full-stack engineering portfolio built with Next.js, TypeScript, and Re
 
 ### Requirements
 
-- Node.js 20.x, as declared in [package.json](package.json)
+- Node.js 24.x LTS, as declared in [package.json](package.json)
 - npm
 
 ```bash
@@ -48,7 +48,7 @@ Use `npm run format` when intentionally formatting the project. Review the resul
 
 | Area | Implementation |
 | --- | --- |
-| Runtime and framework | Node.js 20.x, Next.js 15 App Router, React 18, TypeScript |
+| Runtime and framework | Node.js 24.x LTS, Next.js 15 App Router, React 18, TypeScript |
 | Current UI | Native CSS in `src/app/transit.css`, `station-sections.css`, and `case-study.css`; Lucide icons; self-hosted Space Grotesk |
 | Motion | CSS transforms and perspective, SVG map paths and train animation, viewport-aware scheduling with IntersectionObserver and requestAnimationFrame |
 | Images and audio | Responsive local WebP photography and evidence captures; Next.js Image for project previews; optional locally served MP3 clips |
@@ -137,6 +137,8 @@ The site should be tested at desktop, 390px/360px, and 320px mobile widths, with
 ## Deployment
 
 Build and run as a standard Next.js application, for example on Vercel. The production configuration includes image optimization (WebP and AVIF), compression, CSS and package import optimization, and disabled browser production source maps.
+
+Vercel uses the Node.js 24.x runtime declared in `package.json` for builds and Node.js functions.
 
 Set the canonical site URL in `src/content/site.ts` if the production domain changes. Supply only environment variables required for features you explicitly enable. Review media rights before publishing optional audio; the available licenses and provenance are listed in [transit media attribution](public/transit/ATTRIBUTION.md).
 
