@@ -2,28 +2,28 @@
 
 ## Scope
 
-This policy applies to the **portfolio-next** codebase as published in this repository: the **Next.js** app, **API routes** under `src/app/api/`, **middleware**, and **client-exposed** configuration (e.g. public env keys used in the browser).
+This policy covers vulnerabilities in the portfolio-next repository and deployed portfolio, including the Next.js App Router, middleware, client interaction code, and the existing API route under `src/app/api/`.
 
-**Out of scope** for this policy (report them to the relevant vendor instead):
+The redesigned portfolio uses local content and captured project evidence. Public contact links and résumé downloads do not require server-side credentials. The repository retains an existing `/api/live-embed-check` endpoint that inspects external framing headers using outbound HTTP requests. Its checks include protocol and host validation, manual redirect validation, a timeout, and a redirect limit.
 
-- Vulnerabilities in **hosting** (Vercel, DNS, certificates) unless they stem from a misconfiguration **documented in this repo**.
-- **npm** dependency issues—use `npm audit` and Dependabot; critical supply-chain issues may still be worth a private heads-up.
-- **Third-party** services (EmailJS, external sites embedded in iframes) under their own security programs.
+Report vulnerabilities in external project deployments, hosting platforms, or third-party services through the relevant provider's security process. If a dependency issue affects this application, include the package and affected version in the report.
 
-## How to report
+## Reporting
 
-- **Public GitHub repository**: use **[GitHub Security advisories / private reporting](https://docs.github.com/en/code-security/security-advisories)** if the feature is enabled for this repo, **or** email the maintainer at **azizbek.dev.uz@gmail.com** with subject line containing `[security]`.
-- **Do not** open a public issue for undisclosed exploitable details. A short, non-technical “there may be an issue in X” is OK to triage; technical details go in a private channel.
+Use [GitHub private vulnerability reporting](https://github.com/azizbekdevuz/portfolio-next/security/advisories/new) when enabled, or email the maintainer at **azizbek.dev.ac@gmail.com** with `[security]` in the subject line.
 
-## What to include
+Please include:
 
-- Affected area (e.g. route, component, or dependency).
-- Steps to reproduce, or a proof-of-concept, if safe to share.
-- Suggested fix (optional).
+- Affected route, component, dependency, or commit.
+- Reproduction steps and expected versus observed behavior.
+- Potential impact and relevant environment.
+- A suggested remediation, if available.
 
-## What to expect
+Keep exploitable details private until coordinated disclosure. Avoid publishing credentials, personal information, or sensitive reproduction material in a public issue.
 
-This is a **side-project** portfolio, not a staffed product team. The maintainer will make a **best-effort** read of valid reports, but there are **no guaranteed** response or fix timelines. Severe, easy-to-ship issues will be prioritized.
+## Response
+
+The repository is maintained on a best-effort basis. The maintainer will review valid reports and prioritize issues based on impact and available remediation. Response and fix timelines are not guaranteed.
 
 ## Safe harbor
 
