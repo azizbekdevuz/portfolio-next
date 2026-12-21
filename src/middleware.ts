@@ -47,11 +47,26 @@ export function middleware(request: NextRequest) {
       cookieLocale ?? negotiateLocale(request.headers.get("accept-language"));
     const url = request.nextUrl.clone();
     url.pathname = `/${target}`;
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Vary", "Accept-Language, Cookie");
+    return response;
   }
 
   const current = pathnameLocale(pathname);
   if (current) {
+    if (request.nextUrl.searchParams.get("language") === current) {
+      const url = request.nextUrl.clone();
+      url.searchParams.delete("language");
+      const response = NextResponse.redirect(url);
+      response.cookies.set(LOCALE_COOKIE, current, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+      });
+      response.headers.set("Cache-Control", "private, no-store");
+      return response;
+    }
     const res = withLocaleHeader(request, current);
     res.headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400");
     return res;
