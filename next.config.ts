@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     // Optimize image quality for faster loading
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     // Optimize image quality for faster loading
-    qualities: [92],
+    qualities: [75, 92],
     // Cache images for a longer time
     minimumCacheTTL: 31536000, // 1 year
     // Format optimization for modern browsers
