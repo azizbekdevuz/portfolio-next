@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this for **reproducible** issues (UI bug, build failure, i18n regression).  
-        For **security** vulnerabilities, do **not** use this form — see **SECURITY.md** at the repo root.
+        Use this form for reproducible UI, case-study, localization, build, or performance issues.
+        Report security vulnerabilities privately using the process in **SECURITY.md**.
   - type: textarea
     id: summary
     attributes:
@@ -19,13 +19,20 @@ body:
     id: repro
     attributes:
       label: Reproduction
-      description: Steps, URL path (e.g. `/en`), browser, and theme (light/dark) if relevant.
+      description: Steps and affected URL (for example, `/ko/work/latchops`), including the selected project or journey section if relevant.
     validations:
       required: true
   - type: input
     id: env
     attributes:
       label: Environment
-      description: e.g. Node 20.x, Windows, `npm` version, commit SHA if not `main`
+      description: Browser and version, device/viewport width, locale, reduced-motion setting, or Node/npm versions for build errors. Include the commit SHA if known.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (optional)
+      description: Screenshots, console output, or reproduction recordings. Remove credentials and private information before sharing.
     validations:
       required: false

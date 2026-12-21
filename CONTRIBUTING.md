@@ -1,37 +1,62 @@
 # Contributing
 
-This repository is a **personal portfolio**. External contributions are **optional** and accepted when they are small, clear, and easy to review.
+This repository is the personal engineering portfolio of Azizbek Arzikulov. Contributions should be focused, accurate, and easy to review.
 
-## Before you open a PR
+## Before making changes
 
-- **Open an issue first** for non-trivial changes (behavior, structure, or large refactors) so the owner can confirm direction.
-- **One topic per PR** (e.g. fix a typo, update a dependency, or one UI improvement)—avoid mixing unrelated edits.
-- **Match the existing code style**: TypeScript strictness, component patterns, Tailwind + semantic tokens (`text-fg`, `border-border`, `theme-tokens.css`), and i18n (all user-visible strings in `src/messages/`, with **ko** / **uz** when adding English copy).
-- **Global visuals / stacking**: the ambient background (`BackgroundGradient`) is a **fixed, full-viewport** layer (`z-0`); structure and motion live in **`src/app/ambient-background.css`** with **`--ambient-*`** tokens in `theme-tokens.css`. Avoid another full-viewport **opaque** `bg-page` above it without intent. See **README → Background**.
+- Discuss non-trivial behavior, design, or architecture changes in an issue before implementation.
+- Branch from the relevant target and keep commits cohesive. Use concise Conventional Commit subjects, such as `fix(i18n): preserve the selected locale on case-study navigation`.
+- Follow the current transit implementation in `src/components/transit/`, the App Router pages, and the native CSS files. Keep reusable behavior in focused components and preserve the current server/client boundaries.
+- Match the existing visual system and accessible interaction patterns. Give interactive controls usable keyboard and touch targets, visible focus, and descriptive names. Honor `prefers-reduced-motion` and avoid unnecessary continuous animations or dependencies.
+- Check localized text in English, Korean, and Uzbek. Current strings live in the typed `src/content/` modules and component-local label maps. Use the `Localized` type and `l(en, ko, uz)` helper for shared localized data.
 
-## Local checks
+## Development and checks
 
-From the repository root (Node 20):
+Use Node.js 24.x LTS and install the dependencies from the lockfile.
 
 ```bash
-npm install
+npm ci
+npm run dev
+```
+
+Before opening a pull request:
+
+```bash
 npm run lint
 npm run tsc
 npm run build
 ```
 
-Fix **lint and typecheck** failures before submitting. A failing `build` is only acceptable if you document an environment-specific blocker in the PR.
+Document any environment-specific failure explicitly. When a change affects browser behavior, validate the production build with `npm run start` as well as the dev server.
 
-## Content and accuracy
+### Browser regression checklist
 
-- Do not **invent** metrics, clients, or employment history. Project and site text should stay truthful to what the owner can verify.
-- **Locale changes**: if you add or change keys in `src/messages/en.ts`, add matching entries to **`ko.ts`** and **`uz.ts`** (or note clearly that localization is follow-up work).
+- Open `/en`, `/ko`, and `/uz` on desktop and at narrow mobile widths (390px, 360px, and 320px).
+- Switch languages on the homepage and a case-study route. Confirm the corresponding path, document language, saved preference, and clean URL.
+- Select stations and line filters, inspect the project summary, follow case-study links, and navigate the nine projects.
+- Check gallery thumbnails, previous/next controls, fullscreen dialog, Escape and arrow-key behavior, and readable captions.
+- Verify career track selection and links, journey progress and transfer links, and contact gates, clipboard feedback, and résumé downloads.
+- Exercise normal and reduced-motion modes. Confirm that the map pauses offscreen, tunnel passages remain usable, and subway sound is opt-in for new visitors.
+- Check horizontal overflow, keyboard focus, responsive images, and loading or layout regressions. Report lab performance results with device, viewport, and test context.
 
-## What this repo is not
+## Updating portfolio content
 
-- It is not a product with SLAs, release trains, or paid support.
-- Drive-by refactors, broad dependency upgrades without motivation, and “cleanup” that touches many files without an agreed issue are likely to be declined.
+| Change | Source of truth |
+| --- | --- |
+| Identity, contact, project lines, featured projects, career | `src/content/transit.ts` |
+| Additional projects | `src/content/additional-projects.ts` |
+| Walkthrough captures and highlights | `src/content/case-evidence.ts` |
+| Architecture and entity relationships | `src/content/case-systems.ts` |
+| Canonical production URL | `src/content/site.ts` |
+| Résumé files | `public/downloads/` |
+| Case screenshots | `public/work/` and `public/work/evidence/` |
 
-## Questions
+Keep facts, dates, metrics, affiliations, and personal contributions verifiable. Link source evidence where available. Record whether evidence comes from a live environment, a local run, demo data, test mode, or an archived capture. Do not expose private data, credentials, or customer information in screenshots.
 
-For small questions, open a **Discussion** (if enabled) or an **issue** with a concrete question. For **security issues**, use **SECURITY.md**—do not file public issues with exploit details.
+Use appropriately sized optimized images, meaningful localized captions, and accurate alt text. Document third-party media origins, licenses, and modifications in [public/transit/ATTRIBUTION.md](public/transit/ATTRIBUTION.md) or an appropriate accompanying attribution record.
+
+## Pull requests
+
+Use the [pull request template](.github/pull_request_template.md). Describe the change, motivation, actual verification performed, and any remaining limitations. Include before/after screenshots for material visual changes where practical. Keep unrelated changes out of the PR.
+
+For security vulnerabilities, use the private reporting process in [SECURITY.md](SECURITY.md). For other questions, open a focused GitHub issue or discussion when enabled.
