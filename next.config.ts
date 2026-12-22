@@ -18,12 +18,7 @@ const nextConfig: NextConfig = {
   // Experimental features for better performance
   experimental: {
     optimizeCss: true, // Enable CSS optimization
-    optimizePackageImports: [
-      "framer-motion",
-      "lucide-react",
-      "react-icons",
-      "react-circle-flags",
-    ],
+    optimizePackageImports: ["lucide-react"],
   },
   // Enable compression
   compress: true,

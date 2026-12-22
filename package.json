@@ -15,29 +15,31 @@
     "node": "24.x"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@types/react-dom": "^19.0.4",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
-    "critters": "^0.0.23",
-    "eslint-config-next": "^15.5.15",
-    "framer-motion": "^12.2.0",
+    "critters": "npm:beasties@^0.5.7",
     "lucide-react": "^0.483.0",
-    "next": "^15.5.18",
-    "postcss": "^8.5.3",
+    "next": "^15.5.31",
+    "postcss": "^8.5.35",
     "react": "^18.3.1",
-    "react-circle-flags": "^0.0.29",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.4.0",
-    "react-intersection-observer": "^9.15.1",
-    "react-qr-code": "^2.0.15"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@types/node": "^24.19.2",
     "@types/react": "^19.0.8",
-    "eslint": "^9.22.0",
-    "tailwindcss": "^3.4.17",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    },
+    "minimatch@3": {
+      "brace-expansion": "^1.1.21"
+    }
   }
 }
