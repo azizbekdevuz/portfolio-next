@@ -26,7 +26,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The root URL redirects to a supported locale. Visit `/en`, `/ko`, or `/uz` directly to choose a language.
 
-The redesigned portfolio requires no environment variables, database, or EmailJS credentials. Contact opens the visitor's email client through a mailto link, and the evidence galleries load local assets. The [environment example](.env.example) documents optional configuration for legacy contact components that remain in the repository.
+The portfolio requires no environment variables or database. Contact opens the visitor's email client through a mailto link, and the evidence galleries load local assets. See the [environment example](.env.example).
 
 ### Quality checks
 
@@ -55,7 +55,7 @@ Use `npm run format` when intentionally formatting the project. Review the resul
 | Routing and localization | Next.js middleware, typed locale configuration, localized content and component labels |
 | Analytics | Vercel Analytics and Speed Insights mounted in the root layout |
 
-The root layout imports the three transit stylesheets and supplies the document language. The localized homepage and case-study route render content from typed modules on the server. Client components own interactions such as the project map, sound controls, career selection, journey progress, clipboard, and image gallery dialogs. The current route tree does not mount the earlier cockpit, theme, device-shell, or message-provider stack; those implementations remain in the repository for reference.
+The root layout imports the three transit stylesheets and supplies the document language. The localized homepage and case-study route render content from typed modules on the server. Client components own interactions such as the project map, sound controls, career selection, journey progress, clipboard, and image gallery dialogs.
 
 ### Source layout
 
@@ -82,8 +82,6 @@ public/downloads/                   Public résumé PDFs
 public/fonts/                       Self-hosted typeface and its license
 ```
 
-Tailwind, Framer Motion, EmailJS, and legacy content/message modules remain installed or present for the earlier interface. The current transit route uses its own native CSS and content system.
-
 ### Routes
 
 | Route | Purpose |
@@ -94,7 +92,7 @@ Tailwind, Framer Motion, EmailJS, and legacy content/message modules remain inst
 | `/{locale}/work/{slug}` | Project walkthrough and engineering evidence |
 | `/api/live-embed-check?url=...` | Existing JSON framing-policy heuristic, with optional `origin` parameter |
 
-The three locales and nine project slugs are enumerated through App Router static parameters. The homepage and case-study route provide localized metadata and canonical/language alternate links. Unknown case-study slugs return a not-found response. The existing embed-check API is retained for the earlier preview UI; the redesigned case-study routes present local captures and external links.
+The three locales and nine project slugs are enumerated through App Router static parameters. The homepage and case-study route provide localized metadata and canonical/language alternate links. Unknown case-study slugs return a not-found response. The existing embed-check API remains available; case-study routes present local captures and external links.
 
 The embed-check endpoint accepts an absolute HTTP(S) URL in the `url` query parameter and optionally the embedder's `origin`. It returns a JSON object containing `embeddable` (`true`, `false`, or `null`) and a `reason` string. Missing or invalid URLs return HTTP 400. The result is a framing-header heuristic, so it does not guarantee successful embedding.
 
